@@ -1,115 +1,84 @@
-Proyecto Machine Learning con Iris
+# Proyecto ML con Iris 🌸
 
-En este proyecto probamos varios modelos de Machine Learning usando el dataset Iris de sklearn para ver cuál funciona mejor y comparar resultados.
+Este proyecto compara varios modelos de Machine Learning usando el dataset Iris de sklearn.  
+La idea es entrenar distintos modelos, medir su precisión y ver cuál es más estable cuando cambiamos los datos.
 
-La idea es entrenar varios modelos, medir su precisión y comprobar cuál es más estable cuando cambiamos los datos.
+---
 
-1. Importar librerías
+## Librerías usadas
 
-Primero importamos todas las librerías necesarias.
+- `sklearn` (modelos y métricas)
+- `pandas` (tablas)
+- `numpy` (cálculos)
+- `time` (medir tiempo de entrenamiento)
 
-Usamos modelos de sklearn como:
+Modelos principales:
+- Regresión Logística
+- SVM
+- K-Nearest Neighbors (KNN)
+- Árbol de Decisión
 
-LogisticRegression
+---
 
-SVM
+## Dataset
 
-KNN
+Usamos el dataset Iris que viene con sklearn.
 
-DecisionTree
+- `X` → características de las flores (largo/ancho de sépalo y pétalo)  
+- `y` → tipo de flor (clase)
 
-También importamos funciones para dividir los datos y calcular la precisión.
+Dividimos los datos en:
+- 70% entrenamiento  
+- 30% prueba  
 
-2. Cargar el dataset
+Esto permite entrenar con unos datos y probar con otros.
 
-Usamos el dataset Iris que ya viene incluido en sklearn.
+---
 
-Este dataset tiene medidas de flores y el tipo de flor.
+## Entrenamiento de modelos
 
-Separamos:
+Cada modelo se entrena y se prueba de la misma manera:
 
-X → características
+1. Crear el modelo  
+2. Entrenar con los datos de entrenamiento  
+3. Predecir con los datos de prueba  
+4. Calcular la precisión  
 
-y → clase
+Esto nos permite ver qué modelo acierta más.
 
-Luego dividimos los datos en entrenamiento y test (70% / 30%).
+---
 
-Esto sirve para entrenar con unos datos y comprobar con otros.
+## Comparación y análisis
 
-3. Entrenar los modelos
+- Guardamos los resultados en una tabla con pandas.  
+- La tabla muestra:
+  - Modelo  
+  - Precisión  
+  - Tiempo de entrenamiento  
 
-Entrenamos varios modelos diferentes para comparar.
+Luego repetimos el experimento 5 veces cambiando la semilla aleatoria para ver si los resultados son consistentes.
 
-Los modelos son:
+De ahí calculamos:
+- Precisión media  
+- Desviación estándar  
 
-Regresión logística
+Así vemos qué modelos son más estables.
 
-SVM
+---
 
-KNN
+## Conclusión
 
-Árbol de decisión
+- El dataset Iris es pequeño, así que casi todos los modelos funcionan bien.  
+- Algunos modelos son más estables que otros según las divisiones de datos.  
+- Este proyecto ayuda a entender cómo comparar modelos de clasificación y analizar su rendimiento.
 
-Con cada modelo hacemos lo mismo:
+---
 
-Crear el modelo
+## Extras posibles
 
-Entrenar
+- Validación cruzada (cross-validation)  
+- Optimización de hiperparámetros  
+- Matriz de confusión  
+- Visualización de regiones de decisión
 
-Predecir
-
-Calcular precisión
-
-Así podemos ver cuál acierta más.
-
-4. Comparar resultados
-
-Guardamos los resultados en una tabla usando pandas.
-
-En la tabla aparece:
-
-Nombre del modelo
-
-Precisión
-
-Tiempo que tarda en entrenar
-
-Esto sirve para ver rápido cuál funciona mejor.
-
-5. Probar con diferentes semillas
-
-Luego repetimos todo varias veces cambiando la semilla aleatoria.
-
-Esto hace que la división de datos cambie.
-
-Lo hacemos 5 veces para ver si el modelo siempre funciona igual o no.
-
-Guardamos todas las precisiones y calculamos:
-
-Media
-
-Desviación estándar
-
-Así vemos qué modelo es más estable.
-
-6. Conclusión
-
-Con este proyecto podemos comparar varios modelos de clasificación.
-
-Como el dataset Iris es pequeño, casi todos funcionan bien, pero algunos son más estables que otros.
-
-Este tipo de pruebas sirve para elegir el mejor modelo antes de usarlo en problemas más grandes.
-
-7. Extras posibles
-
-Se podría mejorar añadiendo:
-
-Cross validation
-
-Ajuste de hiperparámetros
-
-Matriz de confusión
-
-Gráficas de decisión
-
-Pero para este ejercicio no es obligatorio.
+Estas mejoras son opcionales pero ayudan a un análisis más completo.
